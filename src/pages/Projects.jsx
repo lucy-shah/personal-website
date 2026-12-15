@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import projects from '../data/projects.js'
 
 function ProjectPreview({ project }) {
@@ -14,6 +15,46 @@ function ProjectPreview({ project }) {
       <span aria-hidden="true">✧</span>
       <p>{project.imagePlaceholder}</p>
     </div>
+  )
+}
+
+function ProjectGallery({ images }) {
+  const dialogRef = useRef(null)
+  const [active, setActive] = useState(null)
+
+  function open(image) {
+    setActive(image)
+    dialogRef.current?.showModal()
+  }
+
+  return (
+    <>
+      <ul className="project-gallery" aria-label="Figures">
+        {images.map((image) => (
+          <li key={image.caption}>
+            <button type="button" className="project-gallery-item" onClick={() => open(image)}>
+              <img src={image.src} alt={image.alt} loading="lazy" />
+              <span>{image.caption}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <dialog
+        ref={dialogRef}
+        className="project-lightbox"
+        aria-label={active?.caption}
+        onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current.close() }}
+        onClose={() => setActive(null)}
+      >
+        {active && (
+          <figure>
+            <img src={active.src} alt={active.alt} />
+            <figcaption>{active.caption}</figcaption>
+          </figure>
+        )}
+        <button type="button" className="project-lightbox-close" onClick={() => dialogRef.current.close()} aria-label="Close">✕</button>
+      </dialog>
+    </>
   )
 }
 
@@ -46,12 +87,22 @@ function Projects() {
                   {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                 </ul>
                 <p className="project-stack"><span>Built with</span> {project.stack}</p>
-                {project.link && (
-                  <a className="project-live-link" href={project.link} target="_blank" rel="noreferrer">
-                    View the homepage <span aria-hidden="true"></span>
-                  </a>
+                {project.links && (
+                  <div className="project-links">
+                    {project.links.map((link) => (
+                      <a
+                        className="project-live-link"
+                        key={link.href}
+                        href={link.href}
+                        {...(link.download ? { download: '' } : { target: '_blank', rel: 'noreferrer' })}
+                      >
+                        {link.label} <span aria-hidden="true"></span>
+                      </a>
+                    ))}
+                  </div>
                 )}
               </div>
+              {project.gallery && <ProjectGallery images={project.gallery} />}
             </div>
           </details>
         ))}
