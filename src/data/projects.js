@@ -9,28 +9,41 @@ import fareIncreaseRidership from '../assets/projects/transit/fare-increase-ride
 import linkPassCost from '../assets/projects/transit/linkpass-cost.png'
 import stationsByRace from '../assets/projects/transit/stations-by-race.png'
 
-// links:   buttons under the description. `download: true` downloads the file instead of opening it.
+// links:   buttons under the description. `download: 'name.pdf'` downloads the file instead of opening it.
+// repo:    clicking the preview image opens this link.
 // gallery: optional images shown under the description; click one to see it full size.
 const projects = [
   {
-    slug: 'personal-portfolio',
-    title: 'Personal Portfolio',
-    detail: 'Personal project · Jun 2026–Present',
-    description: 'A multi-page portfolio for sharing my work, interests, and the ideas behind them.',
+    slug: 'boston-transit',
+    title: 'Boston Public Transit Analysis',
+    detail: 'Databases course project · Fall 2026',
+    description: 'A MySQL database that joins eight public datasets to ask whether Boston’s transit serves the people who rely on it most.',
     overview:
-      'I designed and built this site as a home for my projects and the things I’m curious about, with a visual style that feels personal while staying easy to explore.',
+      'With three teammates, I built a 12-table MySQL database that links MBTA, Bluebikes, Vision Zero crash, and U.S. Census data through census tracts and neighborhoods. We found that low-income tracts average about 36% more pedestrian and bike crashes than higher-income tracts.',
     highlights: [
-      'Built with React and Vite, with dedicated pages for projects, resume, about, inspiration, and contact.',
-      'Created responsive layouts, custom styling, and small animations throughout the site.',
-      'Set up GitHub Actions to build and deploy the site to GitHub Pages.',
+      'Designed the entity-relationship diagram for the 12-table schema, built around census tracts because our sources share no common IDs.',
+      'Wrote the load scripts that import the cleaned data into MySQL, plus Python cleaning scripts with pandas and geopandas.',
+      'Wrote five SQL queries on transit access and two reusable views that label each tract’s rail access and its crash rate.',
+      'Found 10 priority tracts with no rail station, above-average transit use, and above-average crash rates.',
+      'Made the rail access map and neighborhood access chart, and wrote the report’s database design and methods sections.',
     ],
-    stack: 'React · Vite · JavaScript · CSS · GitHub Pages',
-    previewImage: portfolioPreview,
-    previewAlt: 'Screenshot of Lucy Shah’s personal portfolio homepage',
+    stack: 'MySQL · SQL · Python · pandas · geopandas · matplotlib',
+    previewImage: railAccessMap,
+    previewAlt: 'Map of Boston census tracts colored by rail access, with 10 priority tracts outlined',
     links: [
-      { label: 'View the homepage', href: 'https://lucy-shah.github.io/personal-website/' },
+      { label: 'Download the report', href: `${import.meta.env.BASE_URL}Boston-Transit-Report.pdf`, download: 'Boston-Transit-Report.pdf' },
+      { label: 'View the repo', href: 'https://github.com/yalk2007/databases-transit-proj' },
     ],
-    accent: 'project-accent-pink',
+    repo: 'https://github.com/yalk2007/databases-transit-proj',
+    gallery: [
+      { src: accessByNeighborhood, alt: 'Stacked bar chart of Boston residents by rail access in their census tract, per neighborhood', caption: 'Where residents live, by rail access' },
+      { src: crashesByIncome, alt: 'Bar chart: lower-income tracts average 64 pedestrian and bike crashes, higher-income tracts 47', caption: '36% more crashes in lower-income tracts' },
+      { src: fareIncreaseRidership, alt: 'Line chart of subway and bus weekday ridership from July 2018 to February 2020, flat across the July 2019 fare increase', caption: 'Ridership held steady after the 2019 fare increase' },
+      { src: linkPassCost, alt: 'Bar chart of a monthly LinkPass as a share of median monthly income by neighborhood, highest in Roxbury at 2.05%', caption: 'What a LinkPass costs, as a share of income' },
+      { src: stationsByRace, alt: 'Bar chart: majority-white tracts average 2.6 stations, majority people-of-color tracts 1.8', caption: 'Stations per tract by racial majority' },
+      { src: transitErd, alt: 'Entity-relationship diagram of the 12-table transit database', caption: 'The 12-table schema' },
+    ],
+    accent: 'project-accent-lilac',
   },
   {
     slug: 'yuji',
@@ -53,38 +66,8 @@ const projects = [
     links: [
       { label: 'View the repo', href: 'https://github.com/Forge-NU/fall-26-sw-team-2' },
     ],
+    repo: 'https://github.com/Forge-NU/fall-26-sw-team-2',
     accent: 'project-accent-gold',
-  },
-  {
-    slug: 'boston-transit',
-    title: 'Boston Public Transit Analysis',
-    detail: 'Databases course project · Fall 2026',
-    description: 'A MySQL database that joins eight public datasets to ask whether Boston’s transit serves the people who rely on it most.',
-    overview:
-      'With three teammates, I built a 12-table MySQL database that links MBTA, Bluebikes, Vision Zero crash, and U.S. Census data through census tracts and neighborhoods. We found that low-income tracts average about 36% more pedestrian and bike crashes than higher-income tracts.',
-    highlights: [
-      'Designed the entity-relationship diagram for the 12-table schema, built around census tracts because our sources share no common IDs.',
-      'Wrote the load scripts that import the cleaned data into MySQL, plus Python cleaning scripts with pandas and geopandas.',
-      'Wrote five SQL queries on transit access and two reusable views that label each tract’s rail access and its crash rate.',
-      'Found 10 priority tracts with no rail station, above-average transit use, and above-average crash rates.',
-      'Made the rail access map and neighborhood access chart, and wrote the report’s database design and methods sections.',
-    ],
-    stack: 'MySQL · SQL · Python · pandas · geopandas · matplotlib',
-    previewImage: railAccessMap,
-    previewAlt: 'Map of Boston census tracts colored by rail access, with 10 priority tracts outlined',
-    links: [
-      { label: 'Download the report', href: `${import.meta.env.BASE_URL}Boston-Transit-Report.pdf`, download: true },
-      { label: 'View the repo', href: 'https://github.com/yalk2007/databases-transit-proj' },
-    ],
-    gallery: [
-      { src: accessByNeighborhood, alt: 'Stacked bar chart of Boston residents by rail access in their census tract, per neighborhood', caption: 'Where residents live, by rail access' },
-      { src: crashesByIncome, alt: 'Bar chart: lower-income tracts average 64 pedestrian and bike crashes, higher-income tracts 47', caption: '36% more crashes in lower-income tracts' },
-      { src: fareIncreaseRidership, alt: 'Line chart of subway and bus weekday ridership from July 2018 to February 2020, flat across the July 2019 fare increase', caption: 'Ridership held steady after the 2019 fare increase' },
-      { src: linkPassCost, alt: 'Bar chart of a monthly LinkPass as a share of median monthly income by neighborhood, highest in Roxbury at 2.05%', caption: 'What a LinkPass costs, as a share of income' },
-      { src: stationsByRace, alt: 'Bar chart: majority-white tracts average 2.6 stations, majority people-of-color tracts 1.8', caption: 'Stations per tract by racial majority' },
-      { src: transitErd, alt: 'Entity-relationship diagram of the 12-table transit database', caption: 'The 12-table schema' },
-    ],
-    accent: 'project-accent-lilac',
   },
   {
     slug: 'husky-club-quest',
@@ -102,6 +85,26 @@ const projects = [
     previewImage: huskyClubQuestPreview,
     previewAlt: 'Screenshot of the Husky Club Quest home page',
     accent: 'project-accent-blue',
+  },
+  {
+    slug: 'personal-portfolio',
+    title: 'Personal Portfolio',
+    detail: 'Personal project · Jun 2026–Present',
+    description: 'A multi-page portfolio for sharing my work, interests, and the ideas behind them.',
+    overview:
+      'I designed and built this site as a home for my projects and the things I’m curious about, with a visual style that feels personal while staying easy to explore.',
+    highlights: [
+      'Built with React and Vite, with dedicated pages for projects, resume, about, inspiration, and contact.',
+      'Created responsive layouts, custom styling, and small animations throughout the site.',
+      'Set up GitHub Actions to build and deploy the site to GitHub Pages.',
+    ],
+    stack: 'React · Vite · JavaScript · CSS · GitHub Pages',
+    previewImage: portfolioPreview,
+    previewAlt: 'Screenshot of Lucy Shah’s personal portfolio homepage',
+    links: [
+      { label: 'View the homepage', href: 'https://lucy-shah.github.io/personal-website/' },
+    ],
+    accent: 'project-accent-pink',
   },
 ]
 

@@ -3,9 +3,14 @@ import projects from '../data/projects.js'
 
 function ProjectPreview({ project }) {
   if (project.previewImage) {
+    const image = <img src={project.previewImage} alt={project.previewAlt} loading="lazy" />
     return (
       <figure className="project-image-display">
-        <img src={project.previewImage} alt={project.previewAlt} loading="lazy" />
+        {project.repo ? (
+          <a className="project-image-link" href={project.repo} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`} title="View the repo">
+            {image}
+          </a>
+        ) : image}
       </figure>
     )
   }
@@ -94,7 +99,7 @@ function Projects() {
                         className="project-live-link"
                         key={link.href}
                         href={link.href}
-                        {...(link.download ? { download: '' } : { target: '_blank', rel: 'noreferrer' })}
+                        {...(link.download ? { download: link.download } : { target: '_blank', rel: 'noreferrer' })}
                       >
                         {link.label} <span aria-hidden="true"></span>
                       </a>
