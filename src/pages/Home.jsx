@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import profileImage from '../assets/profileIMG-optimized.jpg'
 import projects from '../data/projects.js'
-import aboutMeIMG from "../assets/aboutMeIMG.png";
+import NowPlaying from '../components/NowPlaying.jsx'
 
 function Home() {
   return (
@@ -19,9 +19,10 @@ function Home() {
           <p className="hero-greeting">boston, ma </p>
           <h1 id="hero-title">Lucy <span>Shah</span></h1>
           <p className="hero-intro">
-            I’m a computer science and finance student interested in software, machine learning, and how 
-            technology shapes the world around us. I love thinking about complex problems that require new
-            ways of thinking and creative solutions.
+            I’m studying computer science and finance at Northeastern. I'm also a project lead at Forge and
+            VP of finance at the Northeastern Debate Society. I'm curious about the different ways data analytics
+            and machine learning can be used to solve different sets of problems. This spring I'll be on co-op
+            at Cambridge Associates as an AI and data analytics co-op.
           </p>
           <nav className="destination-links" aria-label="Explore Lucy’s website">
             <Link className="destination-link destination-resume" to="/resume">
@@ -34,30 +35,13 @@ function Home() {
               <span>About</span><span aria-hidden="true"></span>
             </Link>
           </nav>
+          <NowPlaying />
         </div>
 
         <span className="hero-spark hero-spark-one" aria-hidden="true">✳</span>
         <span className="hero-spark hero-spark-two" aria-hidden="true">✧</span>
         <span className="hero-spark hero-spark-three" aria-hidden="true">◇</span>
         <span className="hero-spark hero-spark-four" aria-hidden="true">✦</span>
-      </section>
-
-      <section className="about-preview" id="about" aria-labelledby="about-title">
-        <div className="about-preview-copy">
-          <h2 id="about-title">What I do and things that drive me</h2>
-          <p>
-            I’m studying computer science and finance at Northeastern. I'm also a project lead at Forge and
-            VP of finance at the Northeastern Debate Society. I'm curious about the different ways data analytics
-            and machine learning can be used to solve different sets of problems. This spring I'll be on co-op
-            at Cambridge Associates as an AI and data analytics co-op.
-          </p>
-          <p className="about-signoff">Things I love: books, iced coffee, board games</p>
-          <Link className="section-more-link" to="/about">A little more about me <span aria-hidden="true"></span></Link>
-        </div>
-        <div className="about-photo-home" role="img" aria-label="personal photo for about">
-          <img className="about-photo" src={aboutMeIMG} alt="Lucy" />
-        </div>
-        <span className="about-preview-flower" aria-hidden="true">✿</span>
       </section>
 
       <section className="work-preview" id="work" aria-labelledby="work-title">
