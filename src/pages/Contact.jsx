@@ -2,7 +2,6 @@ function Contact() {
   return (
     <main className="content-page contact-page">
       <section className="page-intro contact-intro" aria-labelledby="contact-page-title">
-        <p className="section-label">A NOTE IS ALWAYS WELCOME</p>
         <h1 id="contact-page-title">Contact me</h1>
         <p>I’d love to hear from you and I’m always up for a coffee chat or a call!</p>
         <span className="page-spark" aria-hidden="true">✧</span>

@@ -67,7 +67,6 @@ function Projects() {
   return (
     <main className="content-page projects-page">
       <section className="page-intro projects-intro" aria-labelledby="projects-page-title">
-        <p className="section-label">THINGS I’VE BEEN MAKING</p>
         <h1 id="projects-page-title">My projects</h1>
         <p>A growing collection of projects I’ve built, and how they came together.</p>
         <span className="page-spark" aria-hidden="true">◇</span>

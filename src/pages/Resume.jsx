@@ -60,7 +60,6 @@ function Resume() {
   return (
     <main className="content-page resume-page">
       <section className="page-intro resume-intro" aria-labelledby="resume-page-title">
-        <p className="section-label">THE PRACTICAL DETAILS</p>
         <h1 id="resume-page-title">My resume</h1>
         <p>Second year studying computer science and finance at Northeastern. Available for internships January–August 2027.</p>
         <span className="page-spark" aria-hidden="true">✳</span>

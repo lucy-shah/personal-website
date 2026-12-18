@@ -43,14 +43,13 @@ function Home() {
       </section>
 
       <section className="about-preview" id="about" aria-labelledby="about-title">
-        <p className="section-label about-preview-label">LEARN MORE ABOUT ME <span aria-hidden="true">↘</span></p>
         <div className="about-preview-copy">
-          <h2 id="about-title"> The person behind<br /> the screen: <em> What I do and things that drive me </em></h2>
+          <h2 id="about-title">What I do and things that drive me</h2>
           <p>
-            I’m studying computer science and finance at Northeastern, where I do software engineering at forge, 
-            embedded software at NER, and I'm VP of finance at the Northeastern debate society. I'm curious about
-            the different ways data analytics and machine learning can be used to solve different sets of problems. 
-            Currently I'm on search for a spring/summer (January-July) internship where I can work towards these goals. 
+            I’m studying computer science and finance at Northeastern. I'm also a project lead at Forge and
+            VP of finance at the Northeastern Debate Society. I'm curious about the different ways data analytics
+            and machine learning can be used to solve different sets of problems. This spring I'll be on co-op
+            at Cambridge Associates as an AI and data analytics co-op.
           </p>
           <p className="about-signoff">Things I love: books, iced coffee, board games</p>
           <Link className="section-more-link" to="/about">A little more about me <span aria-hidden="true"></span></Link>
@@ -64,8 +63,7 @@ function Home() {
       <section className="work-preview" id="work" aria-labelledby="work-title">
         <div className="section-preview-heading">
           <div>
-            <p className="section-label">THINGS I’VE BEEN MAKING</p>
-            <h2 id="work-title">A few works in progress.</h2>
+            <h2 id="work-title">A few projects I’ve been working on</h2>
           </div>
           <Link className="section-more-link" to="/projects">See all projects <span aria-hidden="true"></span></Link>
         </div>
@@ -87,7 +85,6 @@ function Home() {
       </section>
 
       <section className="resume-preview" id="resume" aria-labelledby="resume-title">
-        <p className="section-label resume-preview-label">THE PRACTICAL DETAILS</p>
         <div>
           <h2 id="resume-title">Resume</h2>
           <p>CS and Finance at Northeastern, SWE at forge, ML research at NUAI and more!</p>
@@ -97,7 +94,6 @@ function Home() {
       </section>
 
       <section className="inspiration-preview" aria-labelledby="inspiration-preview-title">
-        <p className="section-label">OPEN TABS IN MY BRAIN</p>
         <div className="inspiration-preview-copy">
           <h2 id="inspiration-preview-title">Things that<br /><em>I'm still thinking about</em></h2>
           <p>People, work, media, and ideas I keep coming back to.</p>
@@ -108,7 +104,6 @@ function Home() {
       </section>
 
       <section className="contact-preview" id="contact" aria-labelledby="contact-title">
-        <p className="section-label">SAY HELLO</p>
         <h2 id="contact-title">Want to <br />contact me?</h2>
         <p>For chats, inquiries, and more</p>
         <Link className="section-more-link" to="/contact">Find me over here <span aria-hidden="true"></span></Link>

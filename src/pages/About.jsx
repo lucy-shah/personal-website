@@ -4,7 +4,6 @@ function About() {
   return (
     <main className="content-page about-page">
       <section className="page-intro about-intro" aria-labelledby="about-page-title">
-        <p className="section-label">A GLIMPSE INTO MY WORLD</p>
         <h1 id="about-page-title">More about me</h1>
         <span className="page-spark" aria-hidden="true">✧</span>
       </section>
