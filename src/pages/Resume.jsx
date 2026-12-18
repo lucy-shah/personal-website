@@ -61,7 +61,7 @@ function Resume() {
     <main className="content-page resume-page">
       <section className="page-intro resume-intro" aria-labelledby="resume-page-title">
         <h1 id="resume-page-title">My resume</h1>
-        <p>Second year studying computer science and finance at Northeastern. Available for internships January–August 2027.</p>
+        <p>Studying computer science and finance at Northeastern. Incoming AI and data analytics co-op at Cambridge Associates.</p>
         <span className="page-spark" aria-hidden="true">✳</span>
       </section>
 
